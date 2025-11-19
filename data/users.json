@@ -1,0 +1,20 @@
+[
+  {
+    "uid": "u_1762852998060_936",
+    "name": "Alice",
+    "email": null,
+    "role": "member"
+  },
+  {
+    "uid": "u_1762852998066_3201",
+    "name": "Bob",
+    "email": null,
+    "role": "member"
+  },
+  {
+    "uid": "u_1762852998072_5705",
+    "name": "Charlie",
+    "email": null,
+    "role": "member"
+  }
+]

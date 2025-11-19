@@ -1,0 +1,90 @@
+
+<!doctype html>
+<html lang="en" class="light">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>DS1 Collaboration Tool</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <!-- Chart.js for wow charts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">DS1 Collaboration Tool</div>
+    <div class="controls">
+      <label class="switch">
+        <input type="checkbox" id="darkToggle">
+        <span class="slider"></span>
+      </label>
+      <select id="current-user"></select>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Projects</h2>
+      <form id="project-form" class="row">
+        <input id="p-name" placeholder="Project name" required/>
+        <input id="p-desc" placeholder="Description"/>
+        <button type="submit">Add Project</button>
+      </form>
+      <ul id="projects-list"></ul>
+    </section>
+
+    <section class="card">
+      <h2>Tasks</h2>
+      <form id="task-form" class="row">
+        <input id="t-title" placeholder="Task title" required/>
+        <input id="t-desc" placeholder="Description"/>
+        <select id="t-project" required></select>
+        <select id="t-assignee"></select>
+        <select id="t-priority">
+          <option value="low">Low</option>
+          <option value="medium" selected>Medium</option>
+          <option value="high">High</option>
+        </select>
+        <select id="t-status">
+          <option value="todo" selected>To Do</option>
+          <option value="inprogress">In Progress</option>
+          <option value="done">Done</option>
+        </select>
+        <input type="date" id="t-due"/>
+        <button type="submit">Add Task</button>
+      </form>
+
+      <div class="filters row">
+        <input id="q" placeholder="Search tasks..."/>
+        <select id="f-project"><option value="">All projects</option></select>
+        <select id="f-status">
+          <option value="">All status</option>
+          <option value="todo">To Do</option>
+          <option value="inprogress">In Progress</option>
+          <option value="done">Done</option>
+        </select>
+        <button id="clear-filters" type="button">Clear</button>
+      </div>
+
+      <ul id="tasks-list"></ul>
+    </section>
+
+    <section class="card">
+      <h2>Team & Stats</h2>
+      <form id="user-form" class="row">
+        <input id="u-name" placeholder="Member name" required/>
+        <input id="u-email" placeholder="Email (optional)"/>
+        <button type="submit">Add Member</button>
+      </form>
+      <ul id="users-list"></ul>
+
+      <div class="charts">
+        <canvas id="statusChart"></canvas>
+        <canvas id="assigneeChart"></canvas>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">© DS1 Project — Full CRUD • Charts • Search • Dark Mode • Simulated Login</footer>
+  <script src="app.js"></script>
+</body>
+</html>

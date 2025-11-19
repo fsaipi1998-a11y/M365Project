@@ -1,0 +1,33 @@
+
+:root{
+  --bg:#f6f7fb; --card:#fff; --text:#222; --muted:#6b7280; --accent:#111827; --border:#e5e7eb;
+}
+:root.dark{
+  --bg:#0b1220; --card:#111827; --text:#e5e7eb; --muted:#9ca3af; --accent:#93c5fd; --border:#1f2937;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:1rem;background:#1f2937;color:#fff;position:sticky;top:0;z-index:10}
+.brand{font-weight:700}
+.controls{display:flex;gap:1rem;align-items:center}
+.container{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1rem;padding:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1rem;box-shadow:0 10px 24px rgba(0,0,0,.06)}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0}
+input,select,button{padding:.6rem .8rem;border:1px solid var(--border);border-radius:10px;background:transparent;color:var(--text)}
+button{background:var(--accent);color:#fff;border:none;cursor:pointer}
+button:hover{opacity:.9}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--border);border-radius:10px;padding:.6rem .8rem;margin:.4rem 0}
+.badge{padding:.1rem .5rem;border-radius:6px;background:var(--border);color:var(--muted);font-size:.8rem}
+.tag{display:inline-block;margin:.15rem;padding:.15rem .5rem;border:1px solid var(--border);border-radius:8px}
+.footer{text-align:center;color:var(--muted);padding:1rem}
+.switch{position:relative;display:inline-block;width:46px;height:26px}
+.switch input{opacity:0;width:0;height:0}
+.slider{position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;background:#9ca3af;border-radius:26px;transition:.2s}
+.slider:before{position:absolute;content:'';height:20px;width:20px;left:3px;bottom:3px;background:white;border-radius:50%;transition:.2s}
+input:checked + .slider{background:#2563eb}
+input:checked + .slider:before{transform:translateX(20px)}
+.charts{display:grid;grid-template-columns:1fr;gap:1rem;margin-top:1rem}
+@media(min-width:900px){ .charts{grid-template-columns:1fr 1fr} }
+
+.muted{color:var(--muted); font-size:.9rem}
